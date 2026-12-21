@@ -51,7 +51,8 @@
   const wrap = $('boardWrap');
   const overlay = $('overlay');
   const hud = { score: $('score'), best: $('best'), level: $('level'), lines: $('lines') };
-  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+  // Same query the CSS uses to hide the touch buttons
+  const keyboardMode = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   // ---------- State ----------
   let board = emptyBoard();
@@ -411,9 +412,23 @@
   boardCanvas.addEventListener('pointerup', endGesture);
   boardCanvas.addEventListener('pointercancel', endGesture);
 
-  // Block iOS pinch zoom & scrolling
+  // Block iOS pinch zoom, double-tap zoom & scrolling.
+  // Cancelling touchstart on the board and buttons stops Safari's own gestures
+  // there; pointer events (used for gameplay) still fire.
   document.addEventListener('gesturestart', (e) => e.preventDefault());
   document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+  const noTouchDefault = (e) => { if (e.cancelable) e.preventDefault(); };
+  for (const el of [boardCanvas, $('holdPanel'), ...document.querySelectorAll('[data-action]')]) {
+    el.addEventListener('touchstart', noTouchDefault, { passive: false });
+  }
+  // Anywhere else: swallow the second tap of a quick double-tap (but keep
+  // menu buttons working, they rely on click)
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', (e) => {
+    const now = Date.now();
+    if (now - lastTouchEnd < 350 && !e.target.closest('[data-cmd]') && e.cancelable) e.preventDefault();
+    lastTouchEnd = now;
+  }, { passive: false });
 
   // Auto-pause when the app goes to the background
   document.addEventListener('visibilitychange', () => {
@@ -447,7 +462,7 @@
       overlay.innerHTML = `
         <div class="card">
           <h1>Block<span class="a">fall</span></h1>
-          ${isTouch ? helpTouch : helpKeys}
+          ${keyboardMode.matches ? helpKeys : helpTouch}
           ${best ? `<p>Best: ${best}</p>` : ''}
           <button class="btn" data-cmd="play">Play</button>
         </div>`;
@@ -581,6 +596,8 @@
   }
 
   window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(wrap);
+  keyboardMode.addEventListener?.('change', () => { if (state === 'menu') showOverlay(); });
   window.addEventListener('orientationchange', () => setTimeout(resize, 200));
 
   // ---------- Main loop ----------

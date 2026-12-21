@@ -23,6 +23,9 @@ html, body {
   touch-action: none;
 }
 
+/* touch-action isn't inherited reliably on iOS: set it on the interactive parts too */
+#board, #holdPanel, button { touch-action: none; }
+
 #app {
   height: 100vh;
   height: 100dvh;
@@ -177,6 +180,12 @@ html, body {
   grid-template-columns: repeat(5, 1fr);
   gap: 8px;
 }
+.pad { display: contents; }
+.controls [data-action="left"] { order: 1; }
+.controls [data-action="right"] { order: 2; }
+.controls [data-action="rotate"] { order: 3; }
+.controls [data-action="soft"] { order: 4; }
+.controls [data-action="drop"] { order: 5; }
 
 .controls button {
   height: 62px;
@@ -197,6 +206,58 @@ html, body {
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* ---------- Wide / short windows: side-by-side layout ---------- */
+@media (min-aspect-ratio: 4/5) {
+  #app {
+    --board-h: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(calc(var(--board-h) / 2), 50vw) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "hold  board next"
+      "stats board pause"
+      "padL  board padR";
+    column-gap: 16px;
+    row-gap: 10px;
+  }
+  .hud, .controls { display: contents; }
+  #holdPanel { grid-area: hold; justify-self: end; width: 160px; }
+  #nextPanel { grid-area: next; justify-self: start; width: 160px; }
+  .stats { grid-area: stats; justify-self: end; width: 160px; padding: 8px; }
+  .pause {
+    grid-area: pause;
+    position: static;
+    transform: none;
+    justify-self: start;
+    width: 160px;
+    height: 44px;
+  }
+  .panel canvas { width: 72px; height: 48px; }
+  #boardWrap { grid-area: board; }
+  #overlay { left: -110px; right: -110px; }
+  .pad {
+    display: grid;
+    grid-template-columns: repeat(var(--n), 56px);
+    gap: 8px;
+    align-self: end;
+  }
+  .pad-move { --n: 3; grid-area: padL; justify-self: end; }
+  .pad-act { --n: 2; grid-area: padR; justify-self: start; }
+  .controls [data-action="soft"] { order: 2; }
+  .controls [data-action="right"] { order: 3; }
+  .controls button { height: 56px; }
+  .panel canvas { height: 40px; }
+}
+
+/* Short windows: compact menu card */
+@media (max-height: 480px) {
+  .card { padding: 14px 16px; gap: 8px; }
+  .card h1 { font-size: 24px; }
+  .card ul { font-size: 12px; line-height: 1.45; }
+  .btn { padding: 10px; }
 }
 
 /* Desktop with a mouse: keyboard is the main input, hide the touch pad */

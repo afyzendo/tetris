@@ -1,6 +1,6 @@
 // Network-first service worker: always fetches the latest version when online,
 // falls back to the cached copy so the game also works offline.
-const CACHE = 'blockfall-v1';
+const CACHE = 'blockfall-v3';
 const ASSETS = [
   './', 'index.html', 'style.css', 'game.js', 'manifest.webmanifest',
   'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png',
