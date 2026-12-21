@@ -1,0 +1,205 @@
+:root {
+  --bg: #0f1020;
+  --panel: #1a1c33;
+  --panel-hi: #262949;
+  --text: #ecebff;
+  --muted: #8a8db3;
+  --accent: #ffbf69;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+#app {
+  height: 100vh;
+  height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding:
+    calc(env(safe-area-inset-top) + 10px)
+    calc(env(safe-area-inset-right) + 10px)
+    calc(env(safe-area-inset-bottom) + 10px)
+    calc(env(safe-area-inset-left) + 10px);
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  position: relative;
+  display: grid;
+  grid-template-columns: 68px 1fr 68px;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.panel, .stats {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 6px 8px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.panel canvas { width: 52px; height: 36px; }
+
+.label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  padding-right: 40px;
+}
+
+.stat span:last-child {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 15px;
+}
+.stat.big span:last-child { font-size: 22px; line-height: 1.1; }
+
+.stat-row {
+  display: flex;
+  justify-content: space-around;
+  gap: 6px;
+}
+
+#holdPanel { cursor: pointer; }
+
+.pause {
+  position: absolute;
+  top: 50%;
+  right: 84px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--panel-hi);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+}
+.pause svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* ---------- Board ---------- */
+#boardWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#board {
+  display: block;
+  background: #14152a;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px #23264a, 0 12px 40px rgba(0, 0, 0, .45);
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+#overlay[hidden] { display: none; }
+
+.card {
+  width: min(300px, 100%);
+  background: rgba(20, 21, 42, .94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid #2c2f57;
+  border-radius: 18px;
+  padding: 22px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card h1 { font-size: 30px; letter-spacing: .02em; }
+.card h1 .a { color: var(--accent); }
+.card p { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.card .result { color: var(--text); font-size: 18px; font-weight: 600; }
+.card .newbest { color: var(--accent); font-weight: 700; }
+.card ul { list-style: none; color: var(--muted); font-size: 13px; line-height: 1.6; text-align: left; }
+.card ul b { color: var(--text); font-weight: 600; }
+
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #1b1300;
+}
+.btn.secondary { background: var(--panel-hi); color: var(--text); }
+
+/* ---------- Touch controls ---------- */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.controls button {
+  height: 62px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  transition: background .08s, transform .08s;
+}
+.controls button.down { background: var(--panel-hi); transform: scale(.95); }
+.controls svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Desktop with a mouse: keyboard is the main input, hide the touch pad */
+@media (hover: hover) and (pointer: fine) {
+  .controls { display: none; }
+}
