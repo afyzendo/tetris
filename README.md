@@ -41,4 +41,4 @@ Then open http://localhost:8137.
 3. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, pick `main` and `/ (root)`, then **Save**.
 4. After a minute the game is live at `https://<your-user>.github.io/tetris/`.
 
-When you change files, bump `CACHE` in `sw.js` (e.g. `blockfall-v2`) so installed copies refresh their offline cache.
+Updates show up on the next refresh: the service worker always asks GitHub for the latest files (and keeps a copy for offline play). The home-screen app checks for a new version whenever it is reopened and reloads itself if one is found, unless a game is in progress.

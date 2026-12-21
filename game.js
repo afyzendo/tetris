@@ -618,6 +618,19 @@
   requestAnimationFrame(frame);
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch(() => { /* offline support is optional */ });
+    const sw = navigator.serviceWorker;
+    const hadController = !!sw.controller;
+    // A new version took over: reload to show it, but never in the middle of a game
+    sw.addEventListener('controllerchange', () => {
+      if (hadController && state === 'menu') location.reload();
+    });
+    sw.register('sw.js', { updateViaCache: 'none' })
+      .then((reg) => {
+        // Home-screen apps are resumed, not reloaded: check for updates then too
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) reg.update().catch(() => {});
+        });
+      })
+      .catch(() => { /* offline support is optional */ });
   }
 })();

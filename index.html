@@ -12,7 +12,12 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <script>
+    // Cache bust: a fresh URL on every load, so a refresh always gets the latest
+    // CSS/JS (they're tiny). Offline, the service worker serves its saved copy.
+    window.ASSET_V = Date.now();
+    document.write('<link rel="stylesheet" href="style.css?v=' + ASSET_V + '">');
+  </script>
 </head>
 <body>
   <div id="app">
@@ -66,6 +71,6 @@
     </nav>
   </div>
 
-  <script src="game.js"></script>
+  <script>document.write('<script src="game.js?v=' + ASSET_V + '"><\/script>');</script>
 </body>
 </html>
