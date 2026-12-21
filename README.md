@@ -1,4 +1,4 @@
-# Blockfall
+# Famke's Blokjes
 
 A small falling-block puzzle game. Plain HTML/CSS/JS, no build step, made for phones (iPhone first) and desktop.
 

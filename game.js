@@ -444,16 +444,16 @@
 
   const helpTouch = `
     <ul>
-      <li><b>Tap</b> board to rotate</li>
-      <li><b>Drag</b> sideways to move, down to drop faster</li>
-      <li><b>Flick down</b> to drop, <b>flick up</b> to hold</li>
-      <li>Or use the buttons below</li>
+      <li><b>Tik</b> op het bord om te draaien</li>
+      <li><b>Sleep</b> opzij om te schuiven, omlaag om sneller te vallen</li>
+      <li><b>Veeg omlaag</b> om te laten vallen, <b>omhoog</b> om te bewaren</li>
+      <li>Of gebruik de knoppen</li>
     </ul>`;
   const helpKeys = `
     <ul>
-      <li><b>← →</b> move &nbsp; <b>↓</b> soft drop</li>
-      <li><b>↑ / X</b> rotate &nbsp; <b>Z</b> rotate back</li>
-      <li><b>Space</b> drop &nbsp; <b>C</b> hold &nbsp; <b>P</b> pause</li>
+      <li><b>← →</b> schuiven &nbsp; <b>↓</b> sneller vallen</li>
+      <li><b>↑ / X</b> draaien &nbsp; <b>Z</b> terugdraaien</li>
+      <li><b>Spatie</b> laten vallen &nbsp; <b>C</b> bewaren &nbsp; <b>P</b> pauze</li>
     </ul>`;
 
   function showOverlay() {
@@ -461,25 +461,25 @@
     if (state === 'menu') {
       overlay.innerHTML = `
         <div class="card">
-          <h1>Block<span class="a">fall</span></h1>
+          <h1>Famke's <span class="a">Blokjes</span></h1>
           ${keyboardMode.matches ? helpKeys : helpTouch}
-          ${best ? `<p>Best: ${best}</p>` : ''}
-          <button class="btn" data-cmd="play">Play</button>
+          ${best ? `<p>Record: ${best}</p>` : ''}
+          <button class="btn" data-cmd="play">Spelen</button>
         </div>`;
     } else if (state === 'paused') {
       overlay.innerHTML = `
         <div class="card">
-          <h1>Paused</h1>
-          <button class="btn" data-cmd="resume">Resume</button>
-          <button class="btn secondary" data-cmd="restart">Restart</button>
+          <h1>Pauze</h1>
+          <button class="btn" data-cmd="resume">Verder</button>
+          <button class="btn secondary" data-cmd="restart">Opnieuw beginnen</button>
         </div>`;
     } else if (state === 'over') {
       overlay.innerHTML = `
         <div class="card">
           <h1>Game over</h1>
           <p class="result">Score ${score}</p>
-          <p class="${newBest ? 'newbest' : ''}">${newBest ? 'New best score!' : `Best: ${best}`}</p>
-          <button class="btn" data-cmd="play">Play again</button>
+          <p class="${newBest ? 'newbest' : ''}">${newBest ? 'Nieuw record!' : `Record: ${best}`}</p>
+          <button class="btn" data-cmd="play">Opnieuw spelen</button>
         </div>`;
     }
   }

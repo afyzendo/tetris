@@ -1,10 +1,11 @@
 :root {
-  --bg: #0f1020;
-  --panel: #1a1c33;
-  --panel-hi: #262949;
-  --text: #ecebff;
-  --muted: #8a8db3;
-  --accent: #ffbf69;
+  --bg: #1a0838;
+  --panel: rgba(255, 255, 255, .07);
+  --panel-hi: rgba(255, 255, 255, .14);
+  --text: #f3ecff;
+  --muted: #b3a3d9;
+  --accent: #c77dff;      /* purple text accent */
+  --accent-btn: #9d4edd;  /* purple button */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,6 +13,8 @@
 html, body {
   height: 100%;
   background: var(--bg);
+  background-image: radial-gradient(130% 90% at 50% 0%, #3c1272 0%, #220a4a 50%, #14052c 100%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   overflow: hidden;
@@ -64,6 +67,9 @@ html, body {
 }
 
 .panel canvas { width: 52px; height: 36px; }
+
+/* Longer Dutch labels (Bewaard, Volgende) need to fit the small boxes */
+.panel .label { letter-spacing: .02em; }
 
 .label {
   display: block;
@@ -126,9 +132,9 @@ html, body {
 
 #board {
   display: block;
-  background: #14152a;
+  background: rgba(10, 3, 26, .55);
   border-radius: 10px;
-  box-shadow: 0 0 0 2px #23264a, 0 12px 40px rgba(0, 0, 0, .45);
+  box-shadow: 0 0 0 2px rgba(199, 125, 255, .25), 0 12px 40px rgba(0, 0, 0, .45);
 }
 
 #overlay {
@@ -143,10 +149,10 @@ html, body {
 
 .card {
   width: min(300px, 100%);
-  background: rgba(20, 21, 42, .94);
+  background: rgba(30, 10, 62, .94);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid #2c2f57;
+  border: 1px solid rgba(199, 125, 255, .3);
   border-radius: 18px;
   padding: 22px 20px;
   text-align: center;
@@ -169,8 +175,8 @@ html, body {
   font: inherit;
   font-size: 17px;
   font-weight: 700;
-  background: var(--accent);
-  color: #1b1300;
+  background: var(--accent-btn);
+  color: #fff;
 }
 .btn.secondary { background: var(--panel-hi); color: var(--text); }
 
